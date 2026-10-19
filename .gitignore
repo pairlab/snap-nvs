@@ -1,0 +1,54 @@
+# --- Python Objects ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+lightning_logs/
+
+# --- Environments ---
+.env
+.venv
+venv/
+ENV/
+
+# Datasets
+data/
+
+# Runs
+.gradio
+checkpoints/
+runs/
+wandb/
+slurm/
+slurm_out/
+vis*/
+*.err
+*.out
+*.txt
+*.log
+*.png
+
+# --- IDE Settings ---
+.vscode/
+.idea/
+*.swp
+
+# --- OS Files ---
+.DS_Store
+Thumbs.db
+
+# --- Big Files ---
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.mp4
+*.avi
+*.png
+*.jpg
+!assets/*.png
+!assets/*.jpg

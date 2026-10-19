@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "snap-nvs"
+version = "1.0.0"
+description = "3D Learning From Videos: Multi-View Spatial Representation Learning"
+authors = [
+    { name = "Keerthi Kaashyap", email = "kkaashyap3@gatech.edu" }
+]
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+]
+
+dependencies = [
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+    "pytorch-lightning>=2.0.0",
+    "timm>=0.9.0",
+    "einops>=0.7.0",
+    "h5py>=3.8.0",
+    "opencv-python-headless>=4.8",
+    "numpy>=1.23.0",
+    "scipy>=1.9.0",
+    "wandb>=0.15.0",
+]
+
+[project.urls]
+Repository = "https://github.com/pairlab/snap-nvs"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.3.0",
+    "mypy>=1.0",
+]
+
+[tool.setuptools]
+packages = ["snap", "snap.dataset"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+select = ["E", "F", "B", "I", "N", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.isort]
+known-first-party = ["snap"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
